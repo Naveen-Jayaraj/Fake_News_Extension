@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake News Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand panel">
+      <div class="brand-top">
+        <div class="brand-mark">
+          <div class="brand-icon-wrap">
+            <img src="icon.png" alt="" class="brand-icon">
+          </div>
+          <div>
+            <p class="eyebrow">SEAD ANALYTICS</p>
+            <h1>Credibility Scanner</h1>
+          </div>
+        </div>
+        <span class="badge">Live Signal</span>
+      </div>
+      <p class="sub">Fast claim triage with source-backed evidence.</p>
+      <div class="brand-stats">
+        <div class="brand-stat">
+          <span class="stat-label">Mode</span>
+          <strong>Article Review</strong>
+        </div>
+        <div class="brand-stat">
+          <span class="stat-label">Flow</span>
+          <strong>Capture -> Scan</strong>
+        </div>
+        <div class="brand-stat">
+          <span class="stat-label">Output</span>
+          <strong>Evidence + History</strong>
+        </div>
+      </div>
+    </header>
+
+    <div id="authSection" class="panel auth-panel">
+      <div class="auth-toggle" role="tablist" aria-label="Authentication mode">
+        <button id="modeLoginBtn" class="mode-btn active" type="button">Sign In</button>
+        <button id="modeRegisterBtn" class="mode-btn" type="button">Sign Up</button>
+      </div>
+
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSub" class="auth-sub">Sign in to analyze articles and save your history.</p>
+
+      <div class="auth-inputs">
+        <input type="text" id="authEmail" placeholder="Email">
+        <input type="password" id="authPassword" placeholder="Password">
+      </div>
+
+      <button id="authSubmitBtn" class="btn btn-primary" type="button">Sign In</button>
+      <p id="authMessage" class="auth-message"></p>
+    </div>
+
+    <div id="mainSection" class="main-layout hidden">
+      <section class="panel source-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Source Desk</p>
+            <h2>Current page context</h2>
+          </div>
+          <span class="section-note">From active tab</span>
+        </div>
+        <div class="source-grid">
+          <div class="info-card soft-card">
+            <p class="label">Current Page</p>
+            <p id="pageTitle" class="page-title">No page loaded</p>
+            <p id="pageUrl" class="page-url"></p>
+          </div>
+
+          <div class="quick-card soft-card">
+            <div class="row row-between align-start">
+              <div>
+                <h4>Quick Actions</h4>
+                <p class="card-sub">Pull text in fast, then clean it up before scanning.</p>
+              </div>
+            </div>
+            <div class="action-grid">
+              <button id="useSelectionBtn" class="btn btn-light" type="button">Use Selection</button>
+              <button id="pasteBtn" class="btn btn-light" type="button">Paste</button>
+              <button id="clearBtn" class="btn btn-ghost small" type="button">Clear</button>
+            </div>
+            <div class="toggle-wrap toggle-inline">
+              <span>Prefer selection</span>
+              <label class="switch">
+                <input type="checkbox" id="preferSelectionToggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel workspace-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Workspace</p>
+            <h2>Text to analyze</h2>
+          </div>
+          <button id="refreshArticleBtn" class="btn btn-light" type="button">Refresh</button>
+        </div>
+
+        <div class="editor-card soft-card">
+          <textarea
+            id="articleText"
+            placeholder="Paste, edit, or load selected text from the page."
+          ></textarea>
+          <div class="editor-footer">
+            <div class="row row-between">
+              <p id="draftMeta" class="meta"></p>
+              <p id="draftStatus" class="meta meta-muted"></p>
+            </div>
+            <div class="preference-grid">
+              <div class="toggle-wrap">
+                <span>Auto-save</span>
+                <label class="switch">
+                  <input type="checkbox" id="autoSaveToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-wrap">
+                <span>Focus mode</span>
+                <label class="switch">
+                  <input type="checkbox" id="focusModeToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="draft-tools">
+              <button id="restoreDraftBtn" class="btn btn-light small" type="button">Restore Draft</button>
+              <button id="clearDraftBtn" class="btn btn-ghost small" type="button">Clear Saved</button>
+            </div>
+            <div class="draft-progress">
+              <div class="progress-track"><span id="draftProgress"></span></div>
+              <p id="draftProgressText" class="meta"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scan-bar">
+          <div>
+            <p class="label">Ready To Scan</p>
+            <p class="scan-copy">Review the captured text, then run the full credibility check.</p>
+          </div>
+          <button id="scanBtn" class="btn btn-primary" type="button">Analyze Text</button>
+        </div>
+      </section>
+
+      <section class="panel analysis-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Triage</p>
+            <h2>Signal lab</h2>
+          </div>
+          <span id="signalBadge" class="badge badge-soft">Draft Ready</span>
+        </div>
+        <div class="signal-lab">
+          <div class="metric-grid">
+            <div id="readabilityTile" class="metric-tile">
+              <div class="metric-head">
+                <p>Readability</p>
+                <span id="readabilityLabel">-</span>
+              </div>
+              <div class="mini-meter"><span id="readabilityMeter"></span></div>
+              <p id="readabilityNote" class="meta">-</p>
+            </div>
+            <div id="sensationalTile" class="metric-tile">
+              <div class="metric-head">
+                <p>Sensationalism</p>
+                <span id="sensationalLabel">-</span>
+              </div>
+              <div class="mini-meter"><span id="sensationalMeter"></span></div>
+              <p id="sensationalNote" class="meta">-</p>
+            </div>
+            <div id="evidenceTile" class="metric-tile">
+              <div class="metric-head">
+                <p>Evidence Cues</p>
+                <span id="evidenceLabel">-</span>
+              </div>
+              <div class="mini-meter"><span id="evidenceMeter"></span></div>
+              <p id="evidenceNote" class="meta">-</p>
+            </div>
+          </div>
+          <div class="summary-block">
+            <p class="label">Snapshot</p>
+            <p id="summaryText" class="summary-text">Load text to generate a snapshot.</p>
+            <div id="keywordChips" class="chip-row"></div>
+          </div>
+          <div id="tipList" class="tip-list"></div>
+        </div>
+      </section>
+
+      <section id="resultBox" class="panel result-card">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Verdict</p>
+            <h2>Scan result</h2>
+          </div>
+          <span class="section-note">Weighted credibility score</span>
+        </div>
+
+        <div class="result-head">
+          <div class="score-ring" id="scoreRing">
+            <div class="score-core">
+              <p class="score-label">Final</p>
+              <p id="scoreText" class="score-text">-</p>
+              <p class="score-unit">/10</p>
+            </div>
+          </div>
+          <div class="status-stack">
+            <p id="statusText" class="status-pill">Status: -</p>
+            <p id="reasonText" class="reason-text">Reason: -</p>
+            <p id="resultHint" class="meta"></p>
+            <div class="signal-grid">
+              <div class="signal">
+                <span>Scraping</span>
+                <div class="meter"><span id="scrapeMeter"></span></div>
+                <em id="scrapeValue">-</em>
+              </div>
+              <div class="signal">
+                <span>Google</span>
+                <div class="meter"><span id="googleMeter"></span></div>
+                <em id="googleValue">-</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="insightChips" class="chip-row">
+          <span id="evidenceChip" class="chip">Evidence: -</span>
+          <span id="claimChip" class="chip">Claims: -</span>
+          <span id="reviewChip" class="chip">Reviews: -</span>
+        </div>
+
+        <div id="evidenceSection">
+          <h4>Evidence & References</h4>
+          <ul id="evidenceLinks">
+            <li class="list-empty">Run a scan to collect supporting sources.</li>
+          </ul>
+        </div>
+
+        <div class="row row-wrap result-actions">
+          <button id="copyReportBtn" class="btn btn-secondary" type="button">Copy Report</button>
+          <button id="openEvidenceBtn" class="btn btn-light" type="button">Open Evidence</button>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Archive</p>
+            <h2>History</h2>
+          </div>
+          <button id="refreshHistoryBtn" class="btn btn-light" type="button">Refresh</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="history-empty">No previous scans yet.</p>
+        </div>
+      </section>
+
+      <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
